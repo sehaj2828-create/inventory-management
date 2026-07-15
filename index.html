@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inventory Management Dashboard</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+    /* =========================================================
+   INVENTORY DASHBOARD CSS
+   PART 1
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7ff;
+    color:#1f2937;
+    overflow-x:hidden;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+    width:260px;
+    background:linear-gradient(180deg,#5B4BDB,#7C3AED);
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+    height:100%;
+    left:0;
+    top:0;
+    box-shadow:5px 0 20px rgba(0,0,0,.15);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:45px;
+}
+
+.logo i{
+    font-size:34px;
+}
+
+.logo h2{
+    font-size:28px;
+    font-weight:700;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 18px;
+    border-radius:12px;
+    margin-bottom:12px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:16px;
+    font-weight:500;
+}
+
+.sidebar li:hover{
+    background:rgba(255,255,255,.18);
+    transform:translateX(6px);
+}
+
+.sidebar li.active{
+    background:white;
+    color:#5B4BDB;
+    font-weight:600;
+}
+
+.sidebar li i{
+    width:22px;
+    text-align:center;
+    font-size:18px;
+}
+
+/* ===========================
+   MAIN CONTENT
+=========================== */
+
+.main-content{
+    margin-left:260px;
+    width:calc(100% - 260px);
+    padding:35px;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+header h1{
+    font-size:34px;
+    color:#111827;
+}
+
+header p{
+    color:#6b7280;
+    margin-top:6px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.profile i{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+
+/* ===========================
+   DASHBOARD CARDS
+=========================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+    margin-bottom:35px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card h2{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#6b7280;
+}
+
+.card i{
+    font-size:42px;
+}
+
+.blue{
+    border-left:6px solid #3B82F6;
+}
+
+.green{
+    border-left:6px solid #10B981;
+}
+
+.purple{
+    border-left:6px solid #7C3AED;
+}
+
+.red{
+    border-left:6px solid #EF4444;
+}
+/*=========================================================
+    FORM CARD
+=========================================================*/
+
+.form-card{
+    background:#ffffff;
+    padding:30px;
+    border-radius:20px;
+    margin-top:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.form-card h2{
+    font-size:24px;
+    color:#333;
+    margin-bottom:25px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.form-grid input{
+    width:100%;
+    padding:16px;
+    border:2px solid #e4e8f5;
+    border-radius:12px;
+    font-size:15px;
+    transition:.3s;
+    outline:none;
+    background:#fafbff;
+}
+
+.form-grid input:focus{
+    border-color:#6C63FF;
+    background:white;
+    box-shadow:0 0 10px rgba(108,99,255,.15);
+}
+
+.form-card button{
+    margin-top:25px;
+    background:linear-gradient(135deg,#6C63FF,#8B5CF6);
+    color:white;
+    border:none;
+    padding:15px 28px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.form-card button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(108,99,255,.35);
+}
+
+/*=========================================================
+    TOOLBAR
+=========================================================*/
+
+.toolbar{
+    margin-top:30px;
+    display:flex;
+    gap:20px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.toolbar input{
+    flex:1;
+    min-width:260px;
+    padding:15px;
+    border:2px solid #e4e8f5;
+    border-radius:12px;
+    background:white;
+    outline:none;
+    transition:.3s;
+}
+
+.toolbar input:focus{
+    border-color:#6C63FF;
+}
+
+.toolbar select{
+    padding:15px;
+    border-radius:12px;
+    border:2px solid #e4e8f5;
+    outline:none;
+    background:white;
+    cursor:pointer;
+}
+
+.toolbar button{
+    padding:15px 24px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(135deg,#6C63FF,#8B5CF6);
+    transition:.3s;
+}
+
+.toolbar button:hover{
+    transform:translateY(-3px);
+}
+
+/*=========================================================
+    TABLE
+=========================================================*/
+
+.table-card{
+    margin-top:30px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.table-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px;
+    border-bottom:1px solid #ececec;
+}
+
+.table-header h2{
+    font-size:22px;
+}
+
+.table-header span{
+    color:#666;
+    font-weight:600;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#6C63FF;
+    color:white;
+}
+
+thead th{
+    padding:18px;
+    text-align:left;
+    font-size:15px;
+}
+
+tbody td{
+    padding:18px;
+    border-bottom:1px solid #f1f1f1;
+}
+
+tbody tr{
+    transition:.3s;
+}
+
+tbody tr:hover{
+    background:#f8f9ff;
+}
+
+/*=========================================================
+    STATUS BADGES
+=========================================================*/
+
+.status{
+    padding:8px 15px;
+    border-radius:25px;
+    color:white;
+    font-size:13px;
+    font-weight:600;
+}
+
+.in{
+    background:#10B981;
+}
+
+.low{
+    background:#F59E0B;
+}
+
+.out{
+    background:#EF4444;
+}
+
+/*=========================================================
+    ACTION BUTTONS
+=========================================================*/
+
+.editBtn,
+.deleteBtn{
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    margin-right:8px;
+    transition:.3s;
+}
+
+.editBtn{
+    background:#3B82F6;
+}
+
+.editBtn:hover{
+    background:#2563EB;
+}
+
+.deleteBtn{
+    background:#EF4444;
+}
+
+.deleteBtn:hover{
+    background:#DC2626;
+}
+/*=========================================================
+    CHARTS
+=========================================================*/
+
+.charts{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin-top:35px;
+}
+
+.chart-card{
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.chart-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.chart-title h3{
+    color:#333;
+    font-size:22px;
+}
+
+canvas{
+    width:100% !important;
+    height:320px !important;
+}
+
+/*=========================================================
+    PAGE TITLES
+=========================================================*/
+
+.page-title{
+    margin-bottom:25px;
+}
+
+.page-title h2{
+    font-size:32px;
+    color:#333;
+}
+
+.page-title p{
+    color:#777;
+    margin-top:8px;
+}
+
+/*=========================================================
+    SETTINGS
+=========================================================*/
+
+.settings-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.settings-box button{
+    padding:15px 25px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+    background:#6C63FF;
+    color:white;
+}
+
+.settings-box button:hover{
+    transform:translateY(-3px);
+}
+
+.danger-btn{
+    background:#EF4444 !important;
+}
+
+.danger-btn:hover{
+    background:#DC2626 !important;
+}
+
+/*=========================================================
+    DELETE MODAL
+=========================================================*/
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal-box{
+    width:420px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    animation:pop .3s ease;
+}
+
+@keyframes pop{
+
+    from{
+        transform:scale(.8);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+.modal-box h2{
+    margin-bottom:15px;
+}
+
+.modal-box p{
+    margin-bottom:25px;
+    color:#666;
+}
+
+.modal-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.modal-buttons button{
+    padding:12px 28px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/*=========================================================
+    TOAST
+=========================================================*/
+
+#toast{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:#6C63FF;
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    font-weight:600;
+    opacity:0;
+    transform:translateY(30px);
+    transition:.4s;
+    pointer-events:none;
+    z-index:1000;
+}
+
+#toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/*=========================================================
+    DARK MODE
+=========================================================*/
+
+body.dark{
+    background:#15171d;
+    color:#fff;
+}
+
+body.dark .card,
+body.dark .form-card,
+body.dark .table-card,
+body.dark .chart-card,
+body.dark .settings-box,
+body.dark .modal-box{
+    background:#23262f;
+    color:white;
+}
+
+body.dark table tbody tr:hover{
+    background:#2f3340;
+}
+
+body.dark input,
+body.dark select{
+    background:#2b2e39;
+    color:white;
+    border-color:#444;
+}
+
+body.dark .page-title p,
+body.dark header p,
+body.dark .card p{
+    color:#b8b8b8;
+}
+
+/*=========================================================
+    RESPONSIVE
+=========================================================*/
+
+@media (max-width:1024px){
+
+    .sidebar{
+        width:90px;
+    }
+
+    .logo h2{
+        display:none;
+    }
+
+    .sidebar li{
+        justify-content:center;
+        padding:16px 0;
+    }
+
+    .sidebar li span{
+        display:none;
+    }
+
+    .main-content{
+        margin-left:90px;
+        width:calc(100% - 90px);
+        padding:25px;
+    }
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .charts{
+        grid-template-columns:1fr;
+    }
+
+}
+@media (max-width:768px){
+
+.container{
+    display:block;
+}
+
+.sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:15px 20px;
+
+}
+
+.sidebar ul{
+
+    display:flex;
+
+    justify-content:space-around;
+
+    flex-wrap:wrap;
+
+    width:100%;
+
+    margin-top:15px;
+
+}
+
+.sidebar li{
+
+    margin:5px;
+
+    padding:10px 14px;
+
+}
+
+.main-content{
+
+    margin-left:0;
+
+    width:100%;
+
+    padding:20px;
+
+}
+
+header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:15px;
+
+}
+
+.cards{
+
+    grid-template-columns:1fr;
+
+}
+
+.form-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.toolbar{
+
+    flex-direction:column;
+
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar button{
+
+    width:100%;
+
+}
+
+.charts{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+@media (max-width:480px){
+
+body{
+
+    font-size:14px;
+
+}
+
+header h1{
+
+    font-size:24px;
+
+}
+
+.card{
+
+    padding:18px;
+
+}
+
+.card h2{
+
+    font-size:26px;
+
+}
+
+.form-card{
+
+    padding:18px;
+
+}
+
+.table-card{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    min-width:850px;
+
+}
+
+.chart-card{
+
+    padding:15px;
+
+}
+
+.modal-box{
+
+    width:95%;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-boxes-stacked"></i>
+
+            <h2>Inventory</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active" id="dashboardBtn">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Dashboard
+
+            </li>
+
+            <li id="productsBtn">
+
+                <i class="fa-solid fa-box"></i>
+
+                Products
+
+            </li>
+
+            <li id="analyticsBtn">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Analytics
+
+            </li>
+
+            <li id="reportsBtn">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Reports
+
+            </li>
+
+            <li id="settingsBtn">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>Inventory Dashboard</h1>
+
+                <p>Manage your inventory professionally</p>
+
+            </div>
+
+            <div class="profile">
+
+                <i class="fa-solid fa-bell"></i>
+
+            </div>
+
+        </header>
+                <!-- ================= DASHBOARD PAGE ================= -->
+
+        <section id="dashboardPage">
+
+            <!-- DASHBOARD CARDS -->
+
+            <section class="cards">
+
+                <div class="card blue">
+
+                    <div>
+
+                        <h2 id="totalProducts">0</h2>
+
+                        <p>Total Products</p>
+
+                    </div>
+
+                    <i class="fa-solid fa-box"></i>
+
+                </div>
+
+                <div class="card green">
+
+                    <div>
+
+                        <h2 id="totalQuantity">0</h2>
+
+                        <p>Total Quantity</p>
+
+                    </div>
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                </div>
+
+                <div class="card purple">
+
+                    <div>
+
+                        <h2 id="inventoryValue">₹0</h2>
+
+                        <p>Inventory Value</p>
+
+                    </div>
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                </div>
+
+                <div class="card red">
+
+                    <div>
+
+                        <h2 id="outStock">0</h2>
+
+                        <p>Out Of Stock</p>
+
+                    </div>
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+            </section>
+
+            <!-- ADD PRODUCT -->
+
+            <section class="form-card">
+
+                <h2>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Product
+
+                </h2>
+
+                <form id="productForm">
+
+                    <div class="form-grid">
+
+                        <input
+                        type="text"
+                        id="name"
+                        placeholder="Product Name"
+                        required>
+
+                        <input
+                        type="text"
+                        id="category"
+                        placeholder="Category"
+                        required>
+
+                        <input
+                        type="number"
+                        id="price"
+                        placeholder="Price"
+                        required>
+
+                        <input
+                        type="number"
+                        id="quantity"
+                        placeholder="Quantity"
+                        required>
+
+                    </div>
+
+                    <button type="submit">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Product
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- SEARCH + SORT -->
+
+            <section class="toolbar">
+
+                <input
+                type="text"
+                id="search"
+                placeholder="🔍 Search Product...">
+
+                <select id="sortProducts">
+
+                    <option value="">Sort By</option>
+
+                    <option value="name">Name</option>
+
+                    <option value="price">Price</option>
+
+                    <option value="quantity">Quantity</option>
+
+                </select>
+
+                <button onclick="exportCSV()">
+
+                    <i class="fa-solid fa-file-export"></i>
+
+                    Export CSV
+
+                </button>
+
+            </section>
+                        <!-- ================= PRODUCT TABLE ================= -->
+
+            <section class="table-card">
+
+                <div class="table-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-boxes-stacked"></i>
+
+                        Inventory Products
+
+                    </h2>
+
+                    <span id="productCount">
+                        0 Products
+                    </span>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Product Name</th>
+
+                            <th>Category</th>
+
+                            <th>Price</th>
+
+                            <th>Quantity</th>
+
+                            <th>Status</th>
+
+                            <th>Required</th>
+
+                            <th>Tasks</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="productTable">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <!-- ================= CHARTS ================= -->
+
+            <section class="charts">
+
+                <div class="chart-card">
+
+                    <div class="chart-title">
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <h3>Inventory Value</h3>
+
+                    </div>
+
+                    <canvas id="inventoryChart"></canvas>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <div class="chart-title">
+
+                        <i class="fa-solid fa-chart-pie"></i>
+
+                        <h3>Stock Distribution</h3>
+
+                    </div>
+
+                    <canvas id="stockChart"></canvas>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ================= PRODUCTS PAGE ================= -->
+
+        <section id="productsPage" style="display:none;">
+
+            <div class="page-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-box"></i>
+
+                    Products
+
+                </h2>
+
+                <p>
+
+                    View and manage every product in your inventory.
+
+                </p>
+
+            </div>
+
+            <section class="table-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Product Name</th>
+
+                            <th>Category</th>
+
+                            <th>Price</th>
+
+                            <th>Quantity</th>
+
+                            <th>Status</th>
+
+                            <th>Required</th>
+
+                            <th>Tasks</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="productTable2">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </section>
+                <!-- ================= ANALYTICS PAGE ================= -->
+
+        <section id="analyticsPage" style="display:none;">
+
+            <div class="page-title">
+
+                <h2>
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Analytics
+                </h2>
+
+                <p>Visualize your inventory performance.</p>
+
+            </div>
+
+            <section class="charts">
+
+                <div class="chart-card">
+
+                    <div class="chart-title">
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <h3>Inventory Value</h3>
+
+                    </div>
+
+                    <canvas id="inventoryChart2"></canvas>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <div class="chart-title">
+
+                        <i class="fa-solid fa-chart-pie"></i>
+
+                        <h3>Stock Distribution</h3>
+
+                    </div>
+
+                    <canvas id="stockChart2"></canvas>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ================= REPORTS PAGE ================= -->
+
+        <section id="reportsPage" style="display:none;">
+
+            <div class="page-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    Reports
+
+                </h2>
+
+                <p>Inventory summary report.</p>
+
+            </div>
+
+            <section class="cards">
+
+                <div class="card blue">
+
+                    <h2 id="reportProducts">0</h2>
+
+                    <p>Total Products</p>
+
+                </div>
+
+                <div class="card green">
+
+                    <h2 id="reportQuantity">0</h2>
+
+                    <p>Total Quantity</p>
+
+                </div>
+
+                <div class="card purple">
+
+                    <h2 id="reportValue">₹0</h2>
+
+                    <p>Total Inventory Value</p>
+
+                </div>
+
+                <div class="card red">
+
+                    <h2 id="reportOut">0</h2>
+
+                    <p>Out Of Stock</p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ================= SETTINGS PAGE ================= -->
+
+        <section id="settingsPage" style="display:none;">
+
+            <div class="page-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    Settings
+
+                </h2>
+
+                <p>Manage application settings.</p>
+
+            </div>
+
+            <div class="settings-box">
+
+                <button onclick="toggleTheme()">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                    Toggle Dark Mode
+
+                </button>
+
+                <button class="danger-btn" onclick="clearInventory()">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Delete Entire Inventory
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ================= DELETE MODAL ================= -->
+
+<div id="deleteModal" class="modal">
+
+    <div class="modal-box">
+
+        <h2>
+
+            <i class="fa-solid fa-trash"></i>
+
+            Delete Product
+
+        </h2>
+
+        <p id="deleteText"></p>
+
+        <div class="modal-buttons">
+
+            <button onclick="closeDelete()">
+
+                No
+
+            </button>
+
+            <button
+                class="danger-btn"
+                onclick="confirmDelete()">
+
+                Yes
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast"></div>
+
+<script> 
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+let deleteId = null;
+
+let inventoryChart;
+let stockChart;
+
+//==============================
+// PRODUCT FORM
+//==============================
+
+const form = document.getElementById("productForm");
+
+form.addEventListener("submit", addProduct);
+
+//==============================
+// ADD PRODUCT
+//==============================
+
+function addProduct(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+
+    const category = document.getElementById("category").value.trim();
+
+    const price = Number(document.getElementById("price").value);
+
+    const quantity = Number(document.getElementById("quantity").value);
+
+    //==========================
+    // VALIDATION
+    //==========================
+
+    if(name===""){
+
+        showToast("Product name cannot be empty.");
+
+        return;
+
+    }
+
+    if(price<=0){
+
+        showToast("Price must be greater than 0.");
+
+        return;
+
+    }
+
+    if(quantity<=0){
+
+        showToast("Quantity must be greater than 0.");
+
+        return;
+
+    }
+
+    //==========================
+    // AUTO PRODUCT ID
+    //==========================
+
+    let id = 1;
+
+    if(products.length>0){
+
+        id = products[products.length-1].id + 1;
+
+    }
+
+    //==========================
+    // ADD OBJECT
+    //==========================
+
+    products.push({
+
+        id:id,
+
+        name:name,
+
+        category:category,
+
+        price:price,
+
+        quantity:quantity
+
+    });
+
+    saveProducts();
+
+    form.reset();
+
+    showToast("Product Added Successfully!");
+
+}
+
+//==============================
+// SAVE DATA
+//==============================
+
+function saveProducts(){
+
+    localStorage.setItem(
+
+        "products",
+
+        JSON.stringify(products)
+
+    );
+
+    displayProducts();
+
+}
+
+//==============================
+// TOAST MESSAGE
+//==============================
+
+function showToast(message){
+
+    const toast=document.getElementById("toast");
+
+    toast.innerHTML=message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },2500);
+
+}
+/*=========================================================
+    DISPLAY PRODUCTS
+=========================================================*/
+
+function displayProducts(){
+
+    const table = document.getElementById("productTable");
+    const table2 = document.getElementById("productTable2");
+
+    table.innerHTML = "";
+    if(table2) table2.innerHTML = "";
+
+    let totalProducts = products.length;
+    let totalQuantity = 0;
+    let inventoryValue = 0;
+    let outStock = 0;
+
+    products.forEach(product=>{
+
+        totalQuantity += product.quantity;
+        inventoryValue += product.price * product.quantity;
+
+        let status = "";
+        let statusClass = "";
+        let required = 0;
+
+        if(product.quantity===0){
+
+            status="Out Of Stock";
+            statusClass="out";
+            outStock++;
+            required=10;
+
+        }
+        else if(product.quantity<=5){
+
+            status="Low Stock";
+            statusClass="low";
+            required=10-product.quantity;
+
+        }
+        else{
+
+            status="In Stock";
+            statusClass="in";
+
+        }
+
+        const row = `
+        <tr>
+
+            <td>${product.id}</td>
+
+            <td>${product.name}</td>
+
+            <td>${product.category}</td>
+
+            <td>₹${product.price.toLocaleString()}</td>
+
+            <td>${product.quantity}</td>
+
+            <td>
+
+                <span class="status ${statusClass}">
+                    ${status}
+                </span>
+
+            </td>
+
+            <td>${required}</td>
+
+            <td>
+
+                <button
+                class="editBtn"
+                onclick="editProduct(${product.id})">
+
+                <i class="fa-solid fa-pen"></i>
+
+                </button>
+
+                <button
+                class="deleteBtn"
+                onclick="deleteProduct(${product.id})">
+
+                <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </td>
+
+        </tr>
+        `;
+
+        table.innerHTML += row;
+
+        if(table2){
+            table2.innerHTML += row;
+        }
+
+    });
+
+    //==========================
+    // UPDATE DASHBOARD CARDS
+    //==========================
+
+    document.getElementById("totalProducts").innerHTML = totalProducts;
+
+    document.getElementById("totalQuantity").innerHTML = totalQuantity;
+
+    document.getElementById("inventoryValue").innerHTML =
+        "₹"+inventoryValue.toLocaleString();
+
+    document.getElementById("outStock").innerHTML = outStock;
+
+    const count = document.getElementById("productCount");
+
+    if(count){
+        count.innerHTML = totalProducts + " Products";
+    }
+
+    //==========================
+    // REPORTS PAGE
+    //==========================
+
+    if(document.getElementById("reportProducts")){
+
+        document.getElementById("reportProducts").innerHTML=totalProducts;
+
+        document.getElementById("reportQuantity").innerHTML=totalQuantity;
+
+        document.getElementById("reportValue").innerHTML=
+        "₹"+inventoryValue.toLocaleString();
+
+        document.getElementById("reportOut").innerHTML=outStock;
+
+    }
+
+    updateCharts();
+
+}
+
+/*=========================================================
+    EDIT PRODUCT
+=========================================================*/
+
+function editProduct(id){
+
+    const product = products.find(p=>p.id===id);
+
+    if(!product) return;
+
+    const newName =
+    prompt("Enter Product Name",product.name);
+
+    if(newName===null) return;
+
+    const newCategory =
+    prompt("Enter Category",product.category);
+
+    if(newCategory===null) return;
+
+    const newPrice =
+    Number(prompt("Enter Price",product.price));
+
+    if(newPrice<=0){
+
+        showToast("Price must be greater than 0");
+
+        return;
+
+    }
+
+    const newQuantity =
+    Number(prompt("Enter Quantity",product.quantity));
+
+    if(newQuantity<=0){
+
+        showToast("Quantity must be greater than 0");
+
+        return;
+
+    }
+
+    product.name = newName.trim();
+
+    product.category = newCategory.trim();
+
+    product.price = newPrice;
+
+    product.quantity = newQuantity;
+
+    saveProducts();
+
+    showToast("Product Updated!");
+
+}
+
+/*=========================================================
+    DELETE PRODUCT
+=========================================================*/
+
+function deleteProduct(id){
+
+    deleteId=id;
+
+    document.getElementById("deleteText").innerHTML=
+    "Delete Product ID : "+id+" ?";
+
+    document.getElementById("deleteModal").style.display="flex";
+
+}
+
+function closeDelete(){
+
+    document.getElementById("deleteModal").style.display="none";
+
+    deleteId=null;
+
+}
+
+function confirmDelete(){
+
+    products = products.filter(product=>product.id!==deleteId);
+
+    closeDelete();
+
+    saveProducts();
+
+    showToast("Product Deleted Successfully");
+
+}
+/*=========================================================
+    SEARCH PRODUCTS
+=========================================================*/
+
+const searchInput = document.getElementById("search");
+
+if(searchInput){
+
+    searchInput.addEventListener("keyup", function(){
+
+        const value = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll("#productTable tr");
+
+        rows.forEach(row=>{
+
+            row.style.display = row.innerText
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+}
+
+/*=========================================================
+    SORT PRODUCTS
+=========================================================*/
+
+const sortSelect = document.getElementById("sortProducts");
+
+if(sortSelect){
+
+    sortSelect.addEventListener("change", function(){
+
+        const value = this.value;
+
+        if(value==="name"){
+
+            products.sort((a,b)=>
+                a.name.localeCompare(b.name)
+            );
+
+        }
+
+        else if(value==="price"){
+
+            products.sort((a,b)=>
+                a.price-b.price
+            );
+
+        }
+
+        else if(value==="quantity"){
+
+            products.sort((a,b)=>
+                a.quantity-b.quantity
+            );
+
+        }
+
+        saveProducts();
+
+    });
+
+}
+
+/*=========================================================
+    EXPORT CSV
+=========================================================*/
+
+function exportCSV(){
+
+    let csv =
+    "ID,Name,Category,Price,Quantity\n";
+
+    products.forEach(product=>{
+
+        csv +=
+
+        `${product.id},`
+
+        +`${product.name},`
+
+        +`${product.category},`
+
+        +`${product.price},`
+
+        +`${product.quantity}\n`;
+
+    });
+
+    const blob = new Blob(
+
+        [csv],
+
+        {
+
+            type:"text/csv"
+
+        }
+
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "Inventory.csv";
+
+    link.click();
+
+    showToast("CSV Exported Successfully");
+
+}
+
+/*=========================================================
+    INVENTORY CHART
+=========================================================*/
+
+function updateCharts(){
+
+    const labels = products.map(product=>product.name);
+
+    const values = products.map(product=>
+
+        product.price * product.quantity
+
+    );
+
+    const quantities = products.map(product=>
+
+        product.quantity
+
+    );
+
+    //====================
+    // BAR CHART
+    //====================
+
+    if(inventoryChart){
+
+        inventoryChart.destroy();
+
+    }
+
+    inventoryChart = new Chart(
+
+        document.getElementById("inventoryChart"),
+
+        {
+
+            type:"bar",
+
+            data:{
+
+                labels:labels,
+
+                datasets:[{
+
+                    label:"Inventory Value",
+
+                    data:values,
+
+                    backgroundColor:"#6C63FF"
+
+                }]
+
+            },
+
+            options:{
+
+                responsive:true,
+
+                plugins:{
+
+                    legend:{
+
+                        display:false
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    );
+
+    //====================
+    // PIE CHART
+    //====================
+
+    if(stockChart){
+
+        stockChart.destroy();
+
+    }
+
+    stockChart = new Chart(
+
+        document.getElementById("stockChart"),
+
+        {
+
+            type:"pie",
+
+            data:{
+
+                labels:labels,
+
+                datasets:[{
+
+                    data:quantities,
+
+                    backgroundColor:[
+
+                        "#6C63FF",
+
+                        "#10B981",
+
+                        "#3B82F6",
+
+                        "#F59E0B",
+
+                        "#EF4444",
+
+                        "#EC4899",
+
+                        "#14B8A6",
+
+                        "#6366F1"
+
+                    ]
+
+                }]
+
+            }
+
+        }
+
+    );
+
+    /*==========================
+      ANALYTICS PAGE CHARTS
+    ==========================*/
+
+    if(document.getElementById("inventoryChart2")){
+
+        new Chart(
+
+            document.getElementById("inventoryChart2"),
+
+            {
+
+                type:"bar",
+
+                data:{
+
+                    labels:labels,
+
+                    datasets:[{
+
+                        data:values,
+
+                        backgroundColor:"#6C63FF"
+
+                    }]
+
+                },
+
+                options:{
+
+                    plugins:{
+
+                        legend:{
+
+                            display:false
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        );
+
+    }
+
+    if(document.getElementById("stockChart2")){
+
+        new Chart(
+
+            document.getElementById("stockChart2"),
+
+            {
+
+                type:"doughnut",
+
+                data:{
+
+                    labels:labels,
+
+                    datasets:[{
+
+                        data:quantities,
+
+                        backgroundColor:[
+
+                            "#6C63FF",
+
+                            "#10B981",
+
+                            "#3B82F6",
+
+                            "#F59E0B",
+
+                            "#EF4444",
+
+                            "#EC4899",
+
+                            "#14B8A6"
+
+                        ]
+
+                    }]
+
+                }
+
+            }
+
+        );
+
+    }
+
+}
+/*=========================================================
+    SIDEBAR NAVIGATION
+=========================================================*/
+
+const pages = {
+
+    dashboard: document.getElementById("dashboardPage"),
+    products: document.getElementById("productsPage"),
+    analytics: document.getElementById("analyticsPage"),
+    reports: document.getElementById("reportsPage"),
+    settings: document.getElementById("settingsPage")
+
+};
+
+function showPage(page){
+
+    // Hide all pages
+    Object.values(pages).forEach(p=>{
+
+        if(p) p.style.display="none";
+
+    });
+
+    // Show selected page
+    pages[page].style.display="block";
+
+    // Remove active class
+    document.querySelectorAll(".sidebar li").forEach(li=>{
+
+        li.classList.remove("active");
+
+    });
+
+    // Add active class
+    document.getElementById(page+"Btn").classList.add("active");
+
+}
+
+/*=========================================================
+    SIDEBAR BUTTON EVENTS
+=========================================================*/
+
+document.getElementById("dashboardBtn").onclick=()=>showPage("dashboard");
+
+document.getElementById("productsBtn").onclick=()=>showPage("products");
+
+document.getElementById("analyticsBtn").onclick=()=>showPage("analytics");
+
+document.getElementById("reportsBtn").onclick=()=>showPage("reports");
+
+document.getElementById("settingsBtn").onclick=()=>showPage("settings");
+
+/*=========================================================
+    CLEAR INVENTORY
+=========================================================*/
+
+function clearInventory(){
+
+    if(confirm("Delete the entire inventory?")){
+
+        products=[];
+
+        saveProducts();
+
+        showToast("Inventory Cleared");
+
+    }
+
+}
+
+/*=========================================================
+    DARK MODE
+=========================================================*/
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("theme","dark");
+
+    }
+    else{
+
+        localStorage.setItem("theme","light");
+
+    }
+
+}
+
+/*=========================================================
+    LOAD THEME
+=========================================================*/
+
+if(localStorage.getItem("theme")==="dark"){
+
+    document.body.classList.add("dark");
+
+}
+
+/*=========================================================
+    CLOSE MODAL WHEN CLICKING OUTSIDE
+=========================================================*/
+
+window.onclick=function(e){
+
+    const modal=document.getElementById("deleteModal");
+
+    if(e.target===modal){
+
+        closeDelete();
+
+    }
+
+}
+
+/*=========================================================
+    INITIALIZE APP
+=========================================================*/
+
+displayProducts();
+
+showPage("dashboard");
+
+showToast("Inventory Dashboard Ready!");
+
+/*=========================================================
+    OPTIONAL SAMPLE DATA
+    (Runs only if inventory is empty)
+=========================================================*/
+
+if(products.length===0){
+
+    products=[
+
+        {
+            id:1,
+            name:"Laptop",
+            category:"Electronics",
+            price:55000,
+            quantity:10
+        },
+
+        {
+            id:2,
+            name:"Mouse",
+            category:"Accessories",
+            price:800,
+            quantity:25
+        },
+
+        {
+            id:3,
+            name:"Keyboard",
+            category:"Accessories",
+            price:1800,
+            quantity:5
+        },
+
+        {
+            id:4,
+            name:"Monitor",
+            category:"Electronics",
+            price:15000,
+            quantity:0
+        }
+
+    ];
+
+    saveProducts();
+
+}
+</script>
+
+</body>
+
+</html>
